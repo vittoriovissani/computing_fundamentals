@@ -30,6 +30,8 @@ Target variable: `share_one_bid_value`, the share of awarded value won by single
 
 - **Single-bid lots became far more common:** from 13% of lots in 2009 to 46% in 2023 (3-year averages: 22% in 2009–11, 40% in 2021–23).
 - **By value the rise is smaller but significant:** the linear trend adds about **0.6 percentage points a year** (t ≈ 2.9, significant at 1%), from about 16% to 25% over the period. Monthly values are noisy (R² ≈ 0.04), so the trend explains the direction, not month-to-month swings.
+- **Fewer bidders per lot:** the average number of bids per lot fell from 4.6 in 2009–2011 to 3.0 in 2021–2023.
+- **Single-bid lots tend to be small:** they are 29% of all awarded lots but 19% of the awarded value, and their average winning price is lower in every year from 2009 to 2023 (€51k vs €85k). This is descriptive. Smaller contracts attract fewer bidders, so the gap does not show whether a single bid makes a contract cheaper or more expensive.
 - **Forecast test:** trained on all months except the last 12, the trend model beat a naive "same month last year" forecast on the hold-out year (RMSE 0.114 vs 0.169, Theil's U2 = 0.68).
 
 Caveats: 2024 covers only four months; data quality varies across countries and years; a single bid does not by itself prove a lack of competition (for example, very specialised lots).
