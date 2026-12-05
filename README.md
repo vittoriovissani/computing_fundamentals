@@ -10,7 +10,7 @@ When a public tender receives only one bid, the buyer has no competition to comp
 
 ## Data
 
-- EU public procurement records (yearly `data-all-YYYY.csv` extracts, read in chunks), April 2008 – April 2024.
+- EU public procurement records from [opentender.eu](https://opentender.eu) (Government Transparency Institute), yearly `data-all-YYYY.csv` bulk files read in chunks, April 2008 – April 2024.
 - Kept only furniture tenders (main CPV code starting with `391`), awarded lots and winning bids, one row per lot. Lots were dropped if the winning price was missing or zero, above €5 million (treated as outliers), or if the number of bids or any award/contract date was missing.
 - Result: **43,115 awarded lots** from **26,715 tenders**, worth **€3.2 billion**, aggregated into a monthly time series (193 months).
 
@@ -33,6 +33,8 @@ Target variable: `share_one_bid_value`, the share of awarded value won by single
 - **Fewer bidders per lot:** the average number of bids per lot fell from 4.6 in 2009–2011 to 3.0 in 2021–2023.
 - **Single-bid lots tend to be small:** they are 29% of all awarded lots but 19% of the awarded value, and their average winning price is lower in every year from 2009 to 2023 (€51k vs €85k). This is descriptive. Smaller contracts attract fewer bidders, so the gap does not show whether a single bid makes a contract cheaper or more expensive.
 - **Forecast test:** trained on all months except the last 12, the trend model beat a naive "same month last year" forecast on the hold-out year (RMSE 0.114 vs 0.169, Theil's U2 = 0.68). That benchmark is easy to beat in a noisy series: the average of the previous 12 months does slightly better (RMSE 0.108). The test shows the series has a direction, not that the model forecasts well.
+
+Context: the European Court of Auditors found the same direction across all sectors of EU procurement, with single bidding rising from 23.5% in 2011 to 41.8% in 2021 ([Special report 28/2023](https://www.eca.europa.eu/en/publications/sr-2023-28)).
 
 Caveats: 2024 covers only four months, and 2023 has fewer records than earlier years (2,728 lots against about 3,800 in 2021 and 2022), so the last two years are the least reliable; data quality varies across countries and years; a single bid does not by itself prove a lack of competition (for example, very specialised lots).
 
