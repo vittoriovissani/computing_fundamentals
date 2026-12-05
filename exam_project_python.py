@@ -1,6 +1,7 @@
 # EUROPEAN PUBLIC PROCUREMENT ANALYSIS - FURNITURE SECTOR
 # Data: 2021, Source: EU Open Data Portal
 
+import os
 import pandas as pd
 import matplotlib.pyplot as plt
 
@@ -22,8 +23,9 @@ selected_cols = [
 ]
 
 print("Loading data...")
+DATA_DIR = "data-all-csv"  # folder with the yearly data-all-YYYY.csv files
 raw_data = pd.read_csv(
-    "/Users/vittoriovissani/Documents/Computing fundamentals/workspace esame/data-all-csv/data-all-2021.csv",
+    os.path.join(DATA_DIR, "data-all-2021.csv"),
     sep=';',
     usecols=selected_cols,
     dtype=str

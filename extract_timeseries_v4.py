@@ -21,8 +21,8 @@ from glob import glob
 # CONFIGURATION
 # ==============================================================================
 
-DATA_DIR = "/Users/vittoriovissani/Documents/Computing fundamentals/workspace esame/data-all-csv"
-OUTPUT_DIR = "/Users/vittoriovissani/Documents/Computing fundamentals/workspace esame/repository"
+DATA_DIR = "data-all-csv"  # folder with the yearly data-all-YYYY.csv files
+OUTPUT_DIR = "."  # where the monthly CSV is written
 
 # Columns needed for time series analysis
 COLS_TO_LOAD = [

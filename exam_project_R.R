@@ -18,7 +18,7 @@ library(dplyr)
 library(ggplot2)
 library(data.table)
 
-setwd("~/Documents/Computing fundamentals/workspace esame/data-all-csv")
+data_dir <- "data-all-csv"  # folder with the yearly data-all-YYYY.csv files
 options(scipen = 999)
 
 # Define columns for analysis
@@ -35,7 +35,7 @@ selected_cols <- c(
 
 # Load 2021 data
 cat("Loading data...\n")
-raw_data <- fread("data-all-2021.csv", sep = ";", select = selected_cols, colClasses = "character")
+raw_data <- fread(file.path(data_dir, "data-all-2021.csv"), sep = ";", select = selected_cols, colClasses = "character")
 cat("Total rows loaded:", nrow(raw_data), "\n")
 
 # DATA CLEANING AND FILTERING
